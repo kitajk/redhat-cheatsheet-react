@@ -1,6 +1,13 @@
+import { useState } from 'react'
 import FaqItem from './FaqItem.jsx'
 
 function FaqSection({ items }) {
+    const [openId, setOpenId] = useState(null)
+
+    function toggleItem(id) {
+        setOpenId(current => (current === id ? null : id))
+    }
+
     return (
         <section className="faq-section" id="faq">
             <div className="container">
@@ -11,7 +18,13 @@ function FaqSection({ items }) {
 
                 <div className="faq-list">
                     {items.map(item => (
-                        <FaqItem key={item.id} question={item.question} answer={item.answer} />
+                        <FaqItem
+                            key={item.id}
+                            question={item.question}
+                            answer={item.answer}
+                            isOpen={openId === item.id}
+                            onToggle={() => toggleItem(item.id)}
+                        />
                     ))}
                 </div>
             </div>

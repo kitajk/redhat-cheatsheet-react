@@ -1,7 +1,7 @@
 import Navigation from './Navigation.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
 
-function Header({ links }) {
+function Header({ links, theme, onToggleTheme }) {
     return (
         <header className="site-header">
             <div className="container header-inner">
@@ -12,7 +12,7 @@ function Header({ links }) {
 
                 <Navigation links={links} />
 
-                <ThemeToggle />
+                <ThemeToggle theme={theme} onToggle={onToggleTheme} />
             </div>
         </header>
     )

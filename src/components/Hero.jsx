@@ -1,4 +1,4 @@
-function Hero({ categories }) {
+function Hero({ categories, query, onQueryChange, activeCategory, onCategoryChange }) {
     return (
         <section className="hero-section" id="start">
             <div className="container hero-container">
@@ -11,14 +11,17 @@ function Hero({ categories }) {
 
                 <div className="search-panel">
                     <input type="search" className="search-input"
-                        placeholder="Wpisz komendę lub usługę (np. lvextend, semanage, podman, fstab, chmod)..." />
+                        placeholder="Wpisz komendę lub usługę (np. lvextend, semanage, podman, fstab, chmod)..."
+                        value={query}
+                        onChange={event => onQueryChange(event.target.value)} />
 
                     <div className="filter-bar">
                         {categories.map(category => (
                             <button
                                 key={category.id}
                                 type="button"
-                                className={category.id === 'all' ? 'filter-btn active' : 'filter-btn'}
+                                className={category.id === activeCategory ? 'filter-btn active' : 'filter-btn'}
+                                onClick={() => onCategoryChange(category.id)}
                             >
                                 {category.label}
                             </button>

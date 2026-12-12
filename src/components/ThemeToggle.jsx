@@ -1,8 +1,10 @@
-function ThemeToggle() {
+function ThemeToggle({ theme, onToggle }) {
+    const isDark = theme === 'dark'
+
     return (
-        <button className="theme-toggle" type="button">
-            <span>☀️</span>
-            <span>Jasny</span>
+        <button className="theme-toggle" type="button" onClick={onToggle}>
+            <span>{isDark ? '☀️' : '🌙'}</span>
+            <span>{isDark ? 'Jasny' : 'Ciemny'}</span>
         </button>
     )
 }
