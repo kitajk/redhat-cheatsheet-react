@@ -5,6 +5,7 @@ const categories = [
     { id: 'containers', label: 'Podman i Systemd' },
     { id: 'users', label: 'User management' },
     { id: 'network', label: 'Sieć i Rozruch' },
+    { id: 'favorites', label: '★ Ulubione' },
 ]
 
 export default categories

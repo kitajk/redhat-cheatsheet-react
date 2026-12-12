@@ -335,6 +335,56 @@ pre {
     margin-top: 4px;
 }
 
+.module-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.favorite-btn {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-col);
+    border-radius: 6px;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.favorite-btn:hover {
+    color: var(--red-accent);
+    border-color: var(--red-accent);
+}
+
+.favorite-btn:focus-visible {
+    outline: none;
+    border-color: var(--red-accent);
+    box-shadow: 0 0 0 3px var(--card-hover-shadow);
+}
+
+.favorite-btn.active {
+    color: var(--red-accent);
+    border-color: var(--red-accent);
+    background-color: var(--bg-sec);
+}
+
+.favorites-count {
+    display: inline-block;
+    margin-left: 12px;
+    padding-left: 12px;
+    border-left: 1px solid var(--border-col);
+    color: var(--red-accent);
+    font-weight: bold;
+}
+
 .cmd-list {
     list-style: none;
     display: flex;

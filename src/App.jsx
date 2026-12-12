@@ -14,11 +14,26 @@ import schemas from './data/schemas.js'
 import faq from './data/faq.js'
 import footerLinks from './data/footerLinks.js'
 
-function filterModules(modules, category, query) {
+function loadFavorites() {
+    try {
+        const saved = JSON.parse(localStorage.getItem('favorites'))
+        return Array.isArray(saved) ? saved.filter(id => typeof id === 'string') : []
+    } catch {
+        return []
+    }
+}
+
+function matchesCategory(item, category, favorites) {
+    if (category === 'all') return true
+    if (category === 'favorites') return favorites.includes(item.id)
+    return item.category === category
+}
+
+function filterModules(modules, category, query, favorites) {
     const search = query.trim().toLowerCase()
 
     return modules.filter(item => {
-        const matchesCat = category === 'all' || item.category === category
+        const matchesCat = matchesCategory(item, category, favorites)
         if (!matchesCat) return false
         if (!search) return true
 
@@ -36,17 +51,30 @@ function App() {
     const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark')
     const [query, setQuery] = useState('')
     const [activeCategory, setActiveCategory] = useState('all')
+    const [favorites, setFavorites] = useState(loadFavorites)
 
     useEffect(() => {
         document.documentElement.setAttribute('data-theme', theme)
         localStorage.setItem('theme', theme)
     }, [theme])
 
+    useEffect(() => {
+        localStorage.setItem('favorites', JSON.stringify(favorites))
+    }, [favorites])
+
     function toggleTheme() {
         setTheme(current => (current === 'dark' ? 'light' : 'dark'))
     }
 
-    const filteredModules = filterModules(commands, activeCategory, query)
+    function toggleFavorite(id) {
+        setFavorites(current =>
+            current.includes(id) ? current.filter(favoriteId => favoriteId !== id) : [...current, id]
+        )
+    }
+
+    const filteredModules = filterModules(commands, activeCategory, query, favorites)
+    const favoritesCount = commands.filter(item => favorites.includes(item.id)).length
+    const showFavoritesEmpty = activeCategory === 'favorites' && favoritesCount === 0
 
     return (
         <>
@@ -60,7 +88,14 @@ function App() {
                     activeCategory={activeCategory}
                     onCategoryChange={setActiveCategory}
                 />
-                <CheatsheetSection modules={filteredModules} totalCount={commands.length} />
+                <CheatsheetSection
+                    modules={filteredModules}
+                    totalCount={commands.length}
+                    favorites={favorites}
+                    favoritesCount={favoritesCount}
+                    showFavoritesEmpty={showFavoritesEmpty}
+                    onToggleFavorite={toggleFavorite}
+                />
                 <SchemasSection schemas={schemas} />
                 <FaqSection items={faq} />
             </main>
