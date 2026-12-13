@@ -119,6 +119,7 @@ pre {
     border: 1px solid var(--border-col);
     border-radius: 6px;
     padding: 0;
+    flex-shrink: 0;
     cursor: pointer;
     transition: border-color 0.2s ease;
 }
@@ -147,6 +148,9 @@ pre {
     padding: 16px 20px;
     gap: 10px;
     list-style: none;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
 }
 
 .nav-links.open {
@@ -183,6 +187,7 @@ pre {
     cursor: pointer;
     font-weight: bold;
     white-space: nowrap;
+    flex-shrink: 0;
     transition: border-color 0.2s ease;
 }
 
@@ -323,6 +328,8 @@ pre {
 }
 
 .module-category {
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-size: 12px;
     font-weight: bold;
     text-transform: uppercase;
@@ -377,10 +384,7 @@ pre {
 }
 
 .favorites-count {
-    display: inline-block;
-    margin-left: 12px;
-    padding-left: 12px;
-    border-left: 1px solid var(--border-col);
+    display: block;
     color: var(--red-accent);
     font-weight: bold;
 }
@@ -494,6 +498,11 @@ pre {
     color: var(--red-accent);
 }
 
+.faq-trigger span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
 .faq-icon {
     font-size: 20px;
     color: var(--red-accent);
@@ -501,6 +510,7 @@ pre {
 }
 
 .faq-panel {
+    overflow-wrap: break-word;
     padding: 0 16px 16px;
     color: var(--text-muted);
     font-size: 15px;
@@ -541,6 +551,12 @@ pre {
     display: flex;
     flex-direction: column;
     gap: 8px;
+}
+
+.footer-brand,
+.footer-nav {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .footer-nav a {
@@ -615,6 +631,13 @@ pre {
         justify-content: space-between;
         text-align: left;
     }
+
+    .favorites-count {
+        display: inline-block;
+        margin-left: 12px;
+        padding-left: 12px;
+        border-left: 1px solid var(--border-col);
+    }
 }
 
 @media (min-width: 768px) {
@@ -625,6 +648,7 @@ pre {
 
     .header-inner {
         height: 68px;
+        gap: 12px;
     }
 
     .menu-toggle {
@@ -648,11 +672,14 @@ pre {
         background: none;
         border: none;
         padding: 0;
-        gap: 20px;
+        gap: 14px;
+        max-height: none;
+        overflow: visible;
+        box-shadow: none;
     }
 
     .nav-link {
-        font-size: 15px;
+        font-size: 14px;
         padding: 4px 0;
         white-space: nowrap;
     }
@@ -687,6 +714,18 @@ pre {
 @media (min-width: 1024px) {
     .container {
         max-width: 1024px;
+    }
+
+    .header-inner {
+        gap: 16px;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .nav-link {
+        font-size: 15px;
     }
 
     .hero-section {
