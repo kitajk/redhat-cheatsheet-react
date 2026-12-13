@@ -12,8 +12,12 @@ const footerLinks = [
         label: 'Linux man-pages online',
     },
     {
-        href: 'https://github.com/kitajk/redhat-cheatsheet',
+        href: 'https://github.com/kitajk/redhat-cheatsheet-react',
         label: 'Kod projektu na GitHubie (kitajk)',
+    },
+    {
+        href: 'https://github.com/kitajk/redhat-cheatsheet',
+        label: 'Poprzednia wersja projektu (HTML/CSS/JS)',
     },
 ]
 
